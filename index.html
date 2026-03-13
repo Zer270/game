@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZER0XGAMING - Shop Game Uy Tín 🎮</title>
+  <style>
+    /* ==================== RESET & VARIABLES ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #ff00ff;
+      --secondary-color: #00ffff;
+      --dark-bg: #0a0e27;
+      --darker-bg: #050812;
+      --text-color: #ffffff;
+      --border-color: #1a1f3a;
+      --success-color: #00ff41;
+      --danger-color: #ff0041;
+      --warning-color: #ffaa00;
+      --shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-color);
+      font-family: 'Arial', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes neon-glow {
+      0%, 100% {
+        text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+      }
+      50% {
+        text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color), 0 0 60px var(--secondary-color);
+      }
+    }
+
+    @keyframes float-in {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slide-left {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 0, 255, 0.6);
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==================== HEADER ==================== */
+    .header {
+      background: linear-gradient(135deg, rgba(15, 10, 40, 0.95) 0%, rgba(10, 14, 39, 0.95) 100%);
+      border-bottom: 2px solid var(--primary-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neon-glow 2s ease-in-out infinite;
+      cursor: pointer;
+      letter-spacing: 3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      position: relative;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary-color);
+      transition: var(--transition);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav a:hover {
+      color: var(--secondary-color);
+      text-shadow: 0 0 10px var(--secondary-color);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border: 2px solid var(--primary-color);
+      background: transparent;
+      color: var(--text-color);
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-color);
+      color: var(--dark-bg);
+      box-shadow: 0 0 20px var(--primary-color);
+    }
+
+    .btn-secondary {
+      border-color: var(--secondary-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-color);
+      color: var(--dark-bg);
+      box-shadow: 0 0 20px var(--secondary-color);
+    }
+
+    .btn-success {
+      border-color: var(--success-color);
+    }
+
+    .btn-success:hover {
+      background: var(--success-color);
+      color: var(--dark-bg);
+      box-shadow: 0 0 20px var(--success-color);
+    }
+
+    .btn-danger {
+      border-color: var(--danger-color);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-color);
+      color: var(--dark-bg);
+      box-shadow: 0 0 20px var(--danger-color);
+    }
+
+    /* ==================== BANNER ==================== */
+    .banner {
+      background: linear-gradient(135deg, rgba(255, 0, 255, 0.1) 0%, rgba(0, 255, 255, 0.1) 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-bottom: 2px solid var(--secondary-color);
+      animation: float-in 0.8s ease-out;
+    }
+
+    .banner h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: neon-glow 2s ease-in-out infinite;
+    }
+
+    .banner p {
+      font-size: 1.2rem;
+      color: var(--secondary-color);
+      margin-bottom: 2rem;
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* ==================== PAGE ==================== */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: float-in 0.5s ease-out;
+    }
+
+    /* ==================== CARDS ==================== */
+    .card {
+      background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(15, 10, 40, 0.8) 100%);
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: var(--transition);
+      animation: float-in 0.6s ease-out;
+    }
+
+    .card:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(255, 0, 255, 0.1) 0%, rgba(0, 255, 255, 0.1) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary-color);
+      border: 2px dashed var(--primary-color);
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      color: var(--success-color);
+      font-weight: bold;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* ==================== FORM ==================== */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--secondary-color);
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(26, 31, 58, 0.8);
+      border: 2px solid var(--border-color);
+      color: var(--text-color);
+      border-radius: 5px;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+    }
+
+    /* ==================== TABLE ==================== */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .table thead {
+      background: rgba(255, 0, 255, 0.1);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .table th {
+      padding: 1rem;
+      text-align: left;
+      color: var(--secondary-color);
+      font-weight: bold;
+    }
+
+    .table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table tr:hover {
+      background: rgba(255, 0, 255, 0.05);
+    }
+
+    /* ==================== GRID ==================== */
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--dark-bg);
+      border: 2px solid var(--primary-color);
+      border-radius: 10px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: float-in 0.3s ease-out;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      color: var(--secondary-color);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--danger-color);
+      transform: rotate(90deg);
+    }
+
+    /* ==================== ADMIN PANEL ==================== */
+    .admin-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      width: 250px;
+      background: var(--darker-bg);
+      border-right: 2px solid var(--primary-color);
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .admin-sidebar h3 {
+      padding: 1rem;
+      color: var(--secondary-color);
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .admin-menu {
+      list-style: none;
+    }
+
+    .admin-menu li {
+      margin: 0;
+    }
+
+    .admin-menu a {
+      display: block;
+      padding: 1rem;
+      color: var(--text-color);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .admin-menu a:hover,
+    .admin-menu a.active {
+      background: rgba(255, 0, 255, 0.1);
+      border-left-color: var(--primary-color);
+      color: var(--secondary-color);
+    }
+
+    .admin-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+      animation: slide-left 0.3s ease-out;
+    }
+
+    /* ==================== ALERT ==================== */
+    .alert {
+      padding: 1rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      animation: float-in 0.3s ease-out;
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 65, 0.1);
+      border: 2px solid var(--success-color);
+      color: var(--success-color);
+    }
+
+    .alert-danger {
+      background: rgba(255, 0, 65, 0.1);
+      border: 2px solid var(--danger-color);
+      color: var(--danger-color);
+    }
+
+    .alert-warning {
+      background: rgba(255, 170, 0, 0.1);
+      border: 2px solid var(--warning-color);
+      color: var(--warning-color);
+    }
+
+    .alert-info {
+      background: rgba(0, 255, 255, 0.1);
+      border: 2px solid var(--secondary-color);
+      color: var(--secondary-color);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .banner h1 {
+        font-size: 2rem;
+      }
+
+      .banner p {
+        font-size: 1rem;
+      }
+
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-wrapper {
+        flex-direction: column;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--primary-color);
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .admin-sidebar h3 {
+        min-width: max-content;
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+
+      .admin-menu {
+        display: flex;
+        gap: 0;
+      }
+
+      .admin-menu a {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        min-width: max-content;
+      }
+
+      .admin-menu a:hover,
+      .admin-menu a.active {
+        border-left: none;
+        border-bottom-color: var(--primary-color);
+      }
+
+      .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+      }
+
+      .table {
+        font-size: 0.8rem;
+      }
+
+      .table th, .table td {
+        padding: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 0.5rem 1rem;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .nav {
+        gap: 0.5rem;
+        font-size: 0.8rem;
+      }
+
+      .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+      }
+
+      .banner {
+        padding: 2rem 1rem;
+      }
+
+      .banner h1 {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo" onclick="goToPage('home')">ZER0XGAMING</div>
+    <nav class="nav">
+      <a onclick="goToPage('home')">Trang Chủ</a>
+      <a onclick="goToPage('shop')">Shop Acc</a>
+      <a onclick="goToPage('minigame')">Minigame</a>
+      <a onclick="goToPage('napthe')">Nạp Tiền</a>
+      <a onclick="goToPage('home'); document.querySelector('#home').scrollTop = 9999;">Liên Hệ</a>
+    </nav>
+    <div class="header-actions" id="header-actions">
+      <button class="btn" onclick="goToPage('login')">Đăng Nhập</button>
+      <button class="btn btn-secondary" onclick="goToPage('register')">Đăng Ký</button>
+    </div>
+  </header>
+
+  <!-- ============ PAGES ============ -->
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page active">
+    <section class="banner">
+      <h1>ZER0XGAMING - SHOP GAME UY TÍN</h1>
+      <p>Mua acc game và minigame tự động 24/7</p>
+      <button class="btn btn-success" onclick="goToPage('shop')" style="margin-top: 1rem;">Mua Acc Ngay</button>
+    </section>
+
+    <div class="container">
+      <section style="margin: 3rem 0;">
+        <h2 style="color: var(--secondary-color); text-align: center; margin-bottom: 2rem; font-size: 2rem;">Vì Sao Chọn ZER0XGAMING?</h2>
+        <div class="grid grid-3">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">✅</div>
+            <h3 style="color: var(--secondary-color);">Tài Khoản Chất Lượng</h3>
+            <p>Tất cả acc đều được kiểm tra kỹ lưỡng trước khi bán</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">⚡</div>
+            <h3 style="color: var(--secondary-color);">Giao Hàng Tức Thì</h3>
+            <p>Nhận acc trong vòng 1 phút sau khi thanh toán</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">🔒</div>
+            <h3 style="color: var(--secondary-color);">An Toàn & Bảo Mật</h3>
+            <p>Hỗ trợ khách hàng 24/7, hoàn tiền 100%</p>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin: 3rem 0;">
+        <h2 style="color: var(--secondary-color); text-align: center; margin-bottom: 2rem; font-size: 2rem;">Các Game Phổ Biến</h2>
+        <div class="grid grid-4">
+          <div class="card" style="text-align: center; cursor: pointer;" onclick="goToPage('shop')">
+            <div style="font-size: 2.5rem;">🎮</div>
+            <h3 style="color: var(--secondary-color);">Valorant</h3>
+          </div>
+          <div class="card" style="text-align: center; cursor: pointer;" onclick="goToPage('shop')">
+            <div style="font-size: 2.5rem;">⚔️</div>
+            <h3 style="color: var(--secondary-color);">LoL</h3>
+          </div>
+          <div class="card" style="text-align: center; cursor: pointer;" onclick="goToPage('shop')">
+            <div style="font-size: 2.5rem;">💥</div>
+            <h3 style="color: var(--secondary-color);">CS:GO</h3>
+          </div>
+          <div class="card" style="text-align: center; cursor: pointer;" onclick="goToPage('shop')">
+            <div style="font-size: 2.5rem;">👹</div>
+            <h3 style="color: var(--secondary-color);">Dota 2</h3>
+          </div>
+        </div>
+      </section>
+
+      <footer style="border-top: 2px solid var(--border-color); padding-top: 2rem; margin-top: 3rem; text-align: center; color: #aaa;">
+        <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">📞 Liên Hệ</h4>
+        <p>Email: contact@zeroxgaming.com</p>
+        <p>Hotline: 0123456789</p>
+        <p style="margin-top: 2rem;">&copy; 2024 ZER0XGAMING. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- SHOP PAGE -->
+  <div id="shop" class="page">
+    <section class="banner">
+      <h1>SHOP ACCOUNT GAME</h1>
+      <p>Chọn acc phù hợp với bạn</p>
+    </section>
+    <div class="container">
+      <div class="grid grid-3" id="products-container"></div>
+    </div>
+  </div>
+
+  <!-- MINIGAME PAGE -->
+  <div id="minigame" class="page">
+    <section class="banner">
+      <h1>MINIGAME - CHIẾN THẮNG TIỀN THƯỞNG</h1>
+      <p>Chơi game, thắng tiền, nhận quà hàng ngày</p>
+    </section>
+    <div class="container">
+      <div class="grid grid-2" id="minigames-container" style="margin: 2rem 0;"></div>
+    </div>
+  </div>
+
+  <!-- RECHARGE PAGE -->
+  <div id="napthe" class="page">
+    <section class="banner">
+      <h1>NẠP TIỀN</h1>
+      <p>Nạp tiền vào ví chính của bạn</p>
+    </section>
+    <div class="container">
+      <div class="grid grid-2" style="margin: 2rem 0;">
+        <div class="card">
+          <h3 style="color: var(--secondary-color); margin-bottom: 1.5rem;">Nạp Tiền Vào Ví</h3>
+          <div id="recharge-alert"></div>
+          <div class="form-group">
+            <label>Nhà Mạng</label>
+            <select id="recharge-carrier">
+              <option value="">-- Chọn Nhà Mạng --</option>
+              <option value="Viettel">Viettel</option>
+              <option value="Vinaphone">Vinaphone</option>
+              <option value="MobiFone">MobiFone</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mệnh Giá</label>
+            <select id="recharge-amount">
+              <option value="">-- Chọn Mệnh Giá --</option>
+              <option value="10000">10.000 VNĐ</option>
+              <option value="20000">20.000 VNĐ</option>
+              <option value="50000">50.000 VNĐ</option>
+              <option value="100000">100.000 VNĐ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mã Thẻ</label>
+            <input type="text" id="recharge-code" placeholder="Nhập mã thẻ">
+          </div>
+          <div class="form-group">
+            <label>Serial</label>
+            <input type="text" id="recharge-serial" placeholder="Nhập serial">
+          </div>
+          <button class="btn btn-success" style="width: 100%;" onclick="submitRecharge()">Gửi Yêu Cầu</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--secondary-color); margin-bottom: 1.5rem;">Hướng Dẫn Nạp Tiền</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <h4 style="color: var(--secondary-colo
